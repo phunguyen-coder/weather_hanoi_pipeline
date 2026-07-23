@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# VSCode
+.vscode/
+
+# Airflow logs
+airflow/logs/
+
+# PostgreSQL data
+postgres_data/
+
+# Superset
+superset_home/
+
+# Docker
+*.pid
+
+# macOS
+.DS_Store
