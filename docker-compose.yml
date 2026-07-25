@@ -55,7 +55,21 @@ services:
       - ./src:/opt/airflow/src
       - ./sql:/opt/airflow/sql
 
-    command: airflow standalone
+    command: >
+      /bin/bash -c "
+        airflow db migrate &&
+        (
+          airflow users create
+          --username admin
+          --password admin123
+          --firstname Admin
+          --lastname User
+          --role Admin
+          --email admin@example.com
+          || true
+        ) &&
+        exec airflow standalone
+      "
 
 
 
@@ -76,6 +90,24 @@ services:
 
     depends_on:
       - db
+    command: >
+      /bin/bash -c "
+        superset db upgrade &&
+        (
+          superset fab create-admin
+          --username admin
+          --firstname Admin
+          --lastname User
+          --email admin@example.com
+          --password admin123
+          || true
+        ) &&
+        superset init &&
+        exec superset run
+        -h 0.0.0.0
+        -p 8088
+        --with-threads
+      "
 
 
 
