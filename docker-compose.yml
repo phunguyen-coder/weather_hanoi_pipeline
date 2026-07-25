@@ -51,7 +51,7 @@ services:
       - "8080:8080"
 
     volumes:
-      - ./airflow/dags/weather_dag.py:/opt/airflow/dags/weather_dag.py
+      - ./dags/weather_dag.py:/opt/airflow/dags/weather_dag.py
       - ./src:/opt/airflow/src
       - ./sql:/opt/airflow/sql
 
@@ -60,7 +60,8 @@ services:
 
 
   superset:
-    image: apache/superset:latest
+    build: 
+      context: ./superset
     container_name: weather_superset
     restart: unless-stopped
 
