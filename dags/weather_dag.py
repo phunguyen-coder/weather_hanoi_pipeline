@@ -53,7 +53,7 @@ def load_task(**context):
 with DAG(
     dag_id="weather_etl_daily",
     start_date=datetime(2026,7,1),
-    schedule="@daily",
+    schedule=None,
     catchup=False,
 ):
 

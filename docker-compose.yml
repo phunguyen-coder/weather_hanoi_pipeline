@@ -65,8 +65,7 @@ services:
             --firstname Admin \
             --lastname User \
             --role Admin \
-            --email admin@example.com \
-          || true
+            --email admin@example.com || true
         ) &&
         exec airflow standalone
 
@@ -102,8 +101,7 @@ services:
             --firstname Admin \
             --lastname User \
             --email admin@example.com \
-            --password admin123 \
-          || true
+            --password admin123 || true
         ) &&
         superset init &&
         exec superset run \
