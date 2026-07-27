@@ -130,6 +130,7 @@ http://localhost:8088
 ## Dashboard
 
 
+<img width="1900" height="874" alt="image" src="https://github.com/user-attachments/assets/25b8403a-b1ce-4094-b662-eaf9d7bd6335" />
 
 ---
 
